@@ -2,3 +2,6 @@
 /examples/*/target
 Cargo.lock
 .vscode
+
+.devenv
+.direnv

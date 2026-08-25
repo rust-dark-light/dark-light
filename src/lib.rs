@@ -1,8 +1,10 @@
 //! This crate is designed to facilitate the development of applications that support both light and dark themes. It provides a simple API to detect the current theme mode.
 //!
-//! It supports macOS, Windows, Linux, BSDs, and WASM.
+//! It supports macOS, Windows, Linux, BSDs, Android, and WASM.
 //!
 //! On Linux the [XDG Desktop Portal](https://flatpak.github.io/xdg-desktop-portal/) D-Bus API is checked for the `color-scheme` preference, which works in Flatpak sandboxes without needing filesystem access.
+//!
+//! On Android the current `Configuration`'s `uiMode` is read over JNI, using the `JavaVM` and `Context` published through [`ndk-context`](https://crates.io/crates/ndk-context) by runtimes such as `android-activity`.
 
 mod error;
 mod mode;

@@ -8,9 +8,11 @@
     <br>
 </div>
 
-Supports macOS, Windows, Linux, BSDs, and WebAssembly.
+Supports macOS, Windows, Linux, BSDs, Android, and WebAssembly.
 
 On Linux the XDG Desktop Portal D-Bus API is checked for the `color-scheme` preference, which works in Flatpak sandboxes without needing filesystem access.
+
+On Android the current `Configuration`'s `uiMode` is read over JNI. This requires the host application to publish its `JavaVM` and `Context` through [`ndk-context`](https://crates.io/crates/ndk-context), which the common `android-activity` and `ndk-glue` runtimes do automatically. See [`examples/android.rs`](examples/android.rs) for a runnable proof of concept (`cargo apk run --example android`).
 
 [API Documentation](https://docs.rs/dark-light/)
 

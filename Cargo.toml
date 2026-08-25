@@ -49,3 +49,30 @@ objc2-foundation = { version = "0.3.2", default-features = false, features = [
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"
 web-sys = { version = "0.3", features = ["MediaQueryList", "Window", "EventTarget", "Event"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+ndk-context = "0.1"
+
+# Only needed to build the runnable `android` example with `cargo apk`.
+[target.'cfg(target_os = "android")'.dev-dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+android_logger = "0.14"
+log = "0.4"
+
+# cargo-apk metadata for the `android` example (see `examples/android.rs`).
+[package.metadata.android]
+package = "org.rust_dark_light.poc"
+
+[package.metadata.android.sdk]
+min_sdk_version = 23
+target_sdk_version = 33
+
+[package.metadata.android.application]
+label = "dark-light POC"
+
+# The Android example is loaded by `NativeActivity`, so it must be a shared
+# library rather than the default executable.
+[[example]]
+name = "android"
+crate-type = ["cdylib"]

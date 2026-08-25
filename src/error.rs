@@ -17,6 +17,8 @@ pub enum Error {
     MediaQueryFailed,
     /// If the media query is not supported.
     MediaQueryNotSupported,
+    /// If a JNI call into the Android runtime failed.
+    Android(String),
     /// If watching for theme changes is not supported on this platform.
     Unsupported,
 }
@@ -33,6 +35,7 @@ impl Display for Error {
             Error::WindowNotFound => write!(f, "Window not found"),
             Error::MediaQueryFailed => write!(f, "Media query failed"),
             Error::MediaQueryNotSupported => write!(f, "Media query not supported"),
+            Error::Android(err) => write!(f, "Android JNI error: {}", err),
             Error::Unsupported => write!(
                 f,
                 "Watching for theme changes is not supported on this platform"

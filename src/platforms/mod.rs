@@ -31,6 +31,11 @@ pub mod websys;
 #[cfg(target_arch = "wasm32")]
 pub use websys as platform;
 
+#[cfg(target_os = "android")]
+pub mod android;
+#[cfg(target_os = "android")]
+pub use android as platform;
+
 #[cfg(not(any(
     target_os = "macos",
     target_os = "windows",
@@ -39,6 +44,7 @@ pub use websys as platform;
     target_os = "dragonfly",
     target_os = "netbsd",
     target_os = "openbsd",
+    target_os = "android",
     target_arch = "wasm32"
 )))]
 pub mod platform {
